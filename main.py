@@ -20,10 +20,9 @@ INITIAL_QUERY = "data/J26F.json"
 
 # POST PROCESSING
 INITIAL_POST_PROCESS_CHAIN: list[ChainEntry] = [
-    pp_template.filter_in_lunch_break,
+    pp_template.maximize_lunch_breaks_passing,
     pp_template.maximize_day_breaks_duration,
     pp_template.minimize_day_breaks_chunks,
-    pp_template.filter_out_evening_CSC236G,
 ]
 
 
@@ -192,7 +191,7 @@ def diff_results_rank(results: list[str]) -> list[tuple[tuple, tuple[int, float]
                 break
     # diff = diff_assignment(r1[0].assignment, r2[0].assignment)
     # arrayed.append(((i, j), (diff[0] * -1, (i + j) / 2 )))
-    arrayed.sort(key=lambda x: x[1])
+    arrayed.sort(key=lambda x: x[1:])
     return arrayed
 
 

@@ -1,8 +1,8 @@
 from postprocessing import *
 
 PERIOD_FOOD = [
-    '01214', '11214', '21214', '31214', '41214',
-    '01719', '11719', '21719', '31719', '41719'
+    '01215', '11215', '21215', '31215', '41215',
+    '01720', '11720', '21720', '31720', '41720'
 ]
 PERIOD_AFTERNOON = [
     '01417', '11417', '21417', '31417', '41417'
@@ -16,6 +16,13 @@ filter_in_lunch_break = (
     lambda x: 0,
     lambda x: all(x.has_break),
     "filter in lunch break"
+)
+
+maximize_lunch_breaks_passing = (
+    lambda s: test_breaks(s, PERIOD_FOOD, 1),
+    lambda x: sum(1 for t in x.has_break if t),
+    None,
+    "maximize lunch breaks passing"
 )
 
 maximize_day_breaks_duration = (
@@ -54,7 +61,8 @@ LOOKUP: dict[str, ChainEntry] = {
     "maximize_day_breaks_duration": maximize_day_breaks_duration,
     "minimize_day_breaks_chunks": minimize_day_breaks_chunks,
     "filter_out_evening_CSC236G": filter_out_evening_CSC236G,
-    "filter_in_asif_MAT237Y": filter_in_asif_MAT237Y
+    "filter_in_asif_MAT237Y": filter_in_asif_MAT237Y,
+    "maximize_lunch_breaks_passing": maximize_lunch_breaks_passing
 }
 
 
